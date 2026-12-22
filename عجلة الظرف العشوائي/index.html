@@ -1,0 +1,325 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عجلة الظرف العشوائي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated background layers -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-gradient"></div>
+    <div class="bg-pattern"></div>
+    <div class="float-shapes">
+      <span class="shape s1"></span>
+      <span class="shape s2"></span>
+      <span class="shape s3"></span>
+      <span class="shape s4"></span>
+      <span class="shape s5"></span>
+      <span class="shape s6"></span>
+      <span class="shape s7"></span>
+      <span class="shape s8"></span>
+      <span class="shape s9"></span>
+      <span class="shape s10"></span>
+    </div>
+    <div class="sparkles" id="sparkles"></div>
+  </div>
+
+  <!-- Main 16:9 stage -->
+  <div class="viewport">
+    <div class="stage" id="stage">
+
+      <!-- Top bar controls -->
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-icon">✉️</span>
+          <span class="brand-title">عجلة الظرف العشوائي</span>
+        </div>
+        <div class="top-controls">
+          <button class="icon-btn" id="btnSound" aria-label="تشغيل/إيقاف الصوت" title="الصوت">
+            <span class="icon-on" id="soundIcon">🔊</span>
+            <span class="icon-off" id="soundOffIcon">🔇</span>
+          </button>
+          <button class="icon-btn" id="btnTheme" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي/النهاري">
+            <span class="icon-on" id="themeIcon">🌙</span>
+            <span class="icon-off" id="themeOffIcon">☀️</span>
+          </button>
+          <button class="icon-btn" id="btnFullscreen" aria-label="ملء الشاشة" title="ملء الشاشة">
+            <span id="fsIcon">⛶</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Screen: Welcome -->
+      <section class="screen active" id="screen-welcome">
+        <div class="welcome-layout">
+          <div class="welcome-card">
+            <div class="welcome-badge">لعبة تفاعلية</div>
+            <h1 class="welcome-title">
+              <span class="title-accent">عجلة</span> الظرف العشوائي
+            </h1>
+            <p class="welcome-lead">
+              أدر العجلة لاختيار ظرف عشوائي، ثم افتح الظرف الذي يحمل الرقم نفسه وأجب عن السؤال الموجود بداخله. مع كل إجابة صحيحة، تكسب الدب اللطيف وجبة تُضاف إلى سلته. اجمع أكبر عدد من الوجبات وأسعد الدب!
+            </p>
+            <div class="how-to">
+              <h2 class="how-to-title">طريقة اللعب</h2>
+              <ul class="how-to-list">
+                <li class="how-to-item">
+                  <span class="step-num">1</span>
+                  <span class="step-text">اختيار رقم الظرف عشوائيًا.</span>
+                </li>
+                <li class="how-to-item">
+                  <span class="step-num">2</span>
+                  <span class="step-text">افتح الظرف المختار وأجب عن سؤاله.</span>
+                </li>
+                <li class="how-to-item">
+                  <span class="step-num">3</span>
+                  <span class="step-text">اكسب وجبة مع كل إجابة صحيحة.</span>
+                </li>
+              </ul>
+            </div>
+            <button class="btn-primary" id="btnStart">
+              <span>ابدأ اللعبة</span>
+              <span class="btn-arrow">←</span>
+            </button>
+          </div>
+          <div class="welcome-hero">
+            <div class="hero-wheel-preview" aria-hidden="true">
+              <div class="preview-ring">
+                <div class="preview-wheel">
+                  <span class="pw-seg" style="--i:0"></span>
+                  <span class="pw-seg" style="--i:1"></span>
+                  <span class="pw-seg" style="--i:2"></span>
+                  <span class="pw-seg" style="--i:3"></span>
+                  <span class="pw-seg" style="--i:4"></span>
+                  <span class="pw-seg" style="--i:5"></span>
+                  <span class="pw-seg" style="--i:6"></span>
+                  <span class="pw-seg" style="--i:7"></span>
+                  <span class="pw-seg" style="--i:8"></span>
+                  <span class="pw-seg" style="--i:9"></span>
+                  <span class="pw-seg" style="--i:10"></span>
+                  <span class="pw-seg" style="--i:11"></span>
+                  <div class="preview-center"></div>
+                </div>
+                <div class="preview-pointer">▼</div>
+              </div>
+            </div>
+            <div class="hero-bear" id="heroBear">
+              <div class="bear-speech" id="heroSpeech">مرحبًا! هل أنت مستعد؟</div>
+              <div class="bear">
+                <div class="bear-ear left"></div>
+                <div class="bear-ear right"></div>
+                <div class="bear-face">
+                  <div class="bear-eye left"><span class="pupil"></span></div>
+                  <div class="bear-eye right"><span class="pupil"></span></div>
+                  <div class="bear-muzzle">
+                    <div class="bear-nose"></div>
+                    <div class="bear-mouth"></div>
+                  </div>
+                  <div class="bear-blush left"></div>
+                  <div class="bear-blush right"></div>
+                </div>
+                <div class="bear-body">
+                  <div class="bear-belly"></div>
+                  <div class="bear-arm left"></div>
+                  <div class="bear-arm right"></div>
+                </div>
+                <div class="bear-feet">
+                  <div class="bear-foot left"></div>
+                  <div class="bear-foot right"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen: Game -->
+      <section class="screen" id="screen-game">
+        <div class="game-layout">
+          <!-- Left/side: Bear & meals -->
+          <aside class="bear-panel">
+            <div class="panel-title">صديقك الدب</div>
+            <div class="bear-stage">
+              <div class="bear-speech small" id="gameSpeech">لنبدأ! أدر العجلة</div>
+              <div class="bear game-bear" id="gameBear">
+                <div class="bear-ear left"></div>
+                <div class="bear-ear right"></div>
+                <div class="bear-face">
+                  <div class="bear-eye left"><span class="pupil"></span></div>
+                  <div class="bear-eye right"><span class="pupil"></span></div>
+                  <div class="bear-muzzle">
+                    <div class="bear-nose"></div>
+                    <div class="bear-mouth"></div>
+                  </div>
+                  <div class="bear-blush left"></div>
+                  <div class="bear-blush right"></div>
+                </div>
+                <div class="bear-body">
+                  <div class="bear-belly"></div>
+                  <div class="bear-arm left"></div>
+                  <div class="bear-arm right"></div>
+                </div>
+                <div class="bear-feet">
+                  <div class="bear-foot left"></div>
+                  <div class="bear-foot right"></div>
+                </div>
+              </div>
+            </div>
+            <div class="basket-wrap">
+              <div class="basket-header">
+                <span class="basket-title">سلة الوجبات</span>
+                <span class="basket-count"><span id="mealCount">0</span> / 12</span>
+              </div>
+              <div class="basket" id="basket">
+                <div class="basket-items" id="basketItems"></div>
+                <div class="basket-front"></div>
+              </div>
+              <p class="basket-hint">كل إجابة صحيحة = وجبة لذيذة!</p>
+            </div>
+          </aside>
+
+          <!-- Center: Wheel -->
+          <div class="wheel-area">
+            <div class="wheel-header">
+              <h2 class="section-title">أدر العجلة</h2>
+              <p class="section-sub" id="wheelStatus">اضغط على زر التدوير لاختيار ظرف عشوائي</p>
+            </div>
+            <div class="wheel-wrap">
+              <div class="wheel-pointer" aria-hidden="true">
+                <svg viewBox="0 0 60 70" width="60" height="70">
+                  <defs>
+                    <linearGradient id="pointerGrad" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#FFD36A"/>
+                      <stop offset="100%" stop-color="#F39C12"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M30 68 L6 10 Q30 0 54 10 Z" fill="url(#pointerGrad)" stroke="#C97B0A" stroke-width="3"/>
+                  <circle cx="30" cy="22" r="6" fill="#FFF6D6"/>
+                </svg>
+              </div>
+              <div class="wheel-outer">
+                <div class="wheel" id="wheel">
+                  <div class="wheel-center" aria-hidden="true">
+                    <div class="wheel-center-inner"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="wheel-stand" aria-hidden="true"></div>
+            </div>
+            <div class="wheel-actions">
+              <button class="btn-primary spin-btn" id="btnSpin">
+                <span class="spin-icon">🎯</span>
+                <span>أدر العجلة</span>
+              </button>
+              <div class="selected-indicator" id="selectedIndicator">
+                <span class="selected-label">الظرف المختار:</span>
+                <span class="selected-number" id="selectedNumber">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Envelopes grid -->
+          <div class="envelopes-area">
+            <div class="envelopes-header">
+              <h2 class="section-title">الأظرف</h2>
+              <p class="section-sub">افتح الظرف الذي اختارته العجلة</p>
+            </div>
+            <div class="envelopes-grid" id="envelopesGrid"></div>
+            <div class="game-nav">
+              <button class="btn-secondary" id="btnToWelcome">الرئيسية</button>
+              <button class="btn-secondary gold" id="btnToEnd">إنهاء اللعبة</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen: End -->
+      <section class="screen" id="screen-end">
+        <div class="end-layout">
+          <div class="end-card">
+            <div class="end-badge">أحسنتم!</div>
+            <h2 class="end-title">نهاية اللعبة</h2>
+            <div class="end-bear-wrap">
+              <div class="bear-speech end-speech" id="endSpeech">شكرًا لكم!</div>
+              <div class="bear end-bear" id="endBear">
+                <div class="bear-ear left"></div>
+                <div class="bear-ear right"></div>
+                <div class="bear-face">
+                  <div class="bear-eye left"><span class="pupil"></span></div>
+                  <div class="bear-eye right"><span class="pupil"></span></div>
+                  <div class="bear-muzzle">
+                    <div class="bear-nose"></div>
+                    <div class="bear-mouth"></div>
+                  </div>
+                  <div class="bear-blush left"></div>
+                  <div class="bear-blush right"></div>
+                </div>
+                <div class="bear-body">
+                  <div class="bear-belly"></div>
+                  <div class="bear-arm left"></div>
+                  <div class="bear-arm right"></div>
+                </div>
+                <div class="bear-feet">
+                  <div class="bear-foot left"></div>
+                  <div class="bear-foot right"></div>
+                </div>
+              </div>
+            </div>
+            <div class="end-stats">
+              <div class="stat-pill">
+                <span class="stat-icon">🍯</span>
+                <span class="stat-label">الوجبات</span>
+                <span class="stat-value" id="endMeals">0</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-icon">✉️</span>
+                <span class="stat-label">الأظرف المفتوحة</span>
+                <span class="stat-value" id="endOpened">0</span>
+              </div>
+            </div>
+            <p class="end-message" id="endMessage"></p>
+            <div class="end-actions">
+              <button class="btn-primary" id="btnPlayAgain">العب مرة أخرى</button>
+              <button class="btn-secondary" id="btnBackHome">العودة للرئيسية</button>
+            </div>
+          </div>
+          <div class="end-celebration" id="endCelebration" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- Question Modal -->
+      <div class="modal-overlay" id="questionModal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="questionTitle">
+          <div class="modal-top">
+            <div class="modal-envelope-tag" id="modalEnvelopeTag">
+              <span class="modal-envelope-icon">✉️</span>
+              <span>الظرف رقم <span id="modalEnvelopeNum"></span></span>
+            </div>
+            <button class="modal-close" id="btnCloseModal" aria-label="إغلاق" title="إغلاق">×</button>
+          </div>
+          <div class="modal-question">
+            <p class="question-text" id="questionText"></p>
+          </div>
+          <div class="options-list" id="optionsList"></div>
+          <div class="modal-feedback" id="modalFeedback"></div>
+          <div class="modal-footer">
+            <button class="btn-primary" id="btnConfirmAnswer" disabled>تأكيد الإجابة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" aria-live="polite"></div>
+      <div class="fly-layer" id="flyLayer" aria-hidden="true"></div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
